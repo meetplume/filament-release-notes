@@ -1,12 +1,12 @@
 @php
-    use Nicepants\FilamentReleaseNotes\Models\ReleaseNote;use Nicepants\FilamentReleaseNotes\Pages\ViewReleaseNotesPage;
+    use Plume\FilamentReleaseNotes\Models\ReleaseNote;use Plume\FilamentReleaseNotes\Pages\ViewReleaseNotesPage;
 @endphp
 
 @php $latestReleaseNote = ReleaseNote::latest(); @endphp
 
-@if($latestReleaseNote !== null)
-    <x-filament-widgets::widget class="fi-filament-info-widget">
-        <x-filament::section>
+<x-filament-widgets::widget class="fi-filament-info-widget">
+    <x-filament::section>
+        @if($latestReleaseNote !== null)
             <div class="flex items-center gap-x-3">
                 <div class="flex-1">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
@@ -32,6 +32,6 @@
                     </x-filament::button>
                 </div>
             </div>
-        </x-filament::section>
-    </x-filament-widgets::widget>
-@endif
+        @endif
+    </x-filament::section>
+</x-filament-widgets::widget>

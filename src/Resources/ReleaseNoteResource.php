@@ -1,17 +1,20 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Resources;
+namespace Plume\FilamentReleaseNotes\Resources;
 
+use Carbon\Carbon;
+use Filament\Schemas\Schema;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Forms\Components\MarkdownEditor;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Nicepants\FilamentReleaseNotes\FilamentReleaseNotesPlugin;
-use Nicepants\FilamentReleaseNotes\Models\ReleaseNote;
-use Nicepants\FilamentReleaseNotes\Resources\ReleaseNoteResource\Pages;
+use Plume\FilamentReleaseNotes\FilamentReleaseNotesPlugin;
+use Plume\FilamentReleaseNotes\Models\ReleaseNote;
+use Plume\FilamentReleaseNotes\Resources\ReleaseNoteResource\Pages;
 
 class ReleaseNoteResource extends Resource
 {
@@ -20,40 +23,37 @@ class ReleaseNoteResource extends Resource
         return FilamentReleaseNotesPlugin::get()->model('ReleaseNote');
     }
 
-    protected static ?string $navigationIcon = 'heroicon-o-sparkles';
+    protected static string|null|\BackedEnum $navigationIcon = 'heroicon-o-sparkles';
 
     public static function shouldRegisterNavigation(): bool
     {
         return FilamentReleaseNotesPlugin::get()->getCanManage();
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
+        return $schema
             ->schema([
 
-                Section::make('Information')->schema([
-                    TextInput::make('created_at')
-                        ->formatStateUsing(fn ($state) => \Carbon\Carbon::parse($state)->format('Y-m-d H:i:s'))
-                        ->default(now()->format('Y-m-d H:i:s')),
+                TextInput::make('created_at')
+                    ->formatStateUsing(fn ($state) => Carbon::parse($state)->format('Y-m-d H:i:s'))
+                    ->default(now()->format('Y-m-d H:i:s')),
 
-                    TextInput::make('version')
-                        ->prefix('v')
-                        ->default(ReleaseNote::latest()?->version ?? '1.0.0')
-                        ->helperText('The version number of the release. Example: "v1.0.0".')
-                        ->rules(fn (): \Closure => function ($attribute, $value, $fail) {
-                            if (! preg_match('/^\d+\.\d+\.\d+$/', $value)) {
-                                $fail('The version must be in the format "vX.Y.Z".');
-                            }
-                        }),
-                ])->columnSpan(1),
+                TextInput::make('version')
+                    ->prefix('v')
+                    ->default(ReleaseNote::latest()?->version ?? '1.0.0')
+                    ->helperText('The version number of the release. Example: "v1.0.0".')
+                    ->rules(fn (): \Closure => function ($attribute, $value, $fail) {
+                        if (! preg_match('/^\d+\.\d+\.\d+$/', $value)) {
+                            $fail('The version must be in the format "vX.Y.Z".');
+                        }
+                    }),
 
-                Section::make('Release note markdown')->schema([
-                    MarkdownEditor::make('notes')
-                        ->label('')
-                        ->default('### New Features' . PHP_EOL . PHP_EOL . '- Feature 1' . PHP_EOL . '- Feature 2' . PHP_EOL . PHP_EOL . '### Bugfixes' . PHP_EOL . PHP_EOL . '- Bug fix 1' . PHP_EOL . '- Bug fix 2')
-                        ->required(),
-                ])->columnSpan(1),
+                MarkdownEditor::make('notes')
+                    ->label('')
+                    ->default('### New Features' . PHP_EOL . PHP_EOL . '- Feature 1' . PHP_EOL . '- Feature 2' . PHP_EOL . PHP_EOL . '### Bugfixes' . PHP_EOL . PHP_EOL . '- Bug fix 1' . PHP_EOL . '- Bug fix 2')
+                    ->required()
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -77,12 +77,12 @@ class ReleaseNoteResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                DeleteAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

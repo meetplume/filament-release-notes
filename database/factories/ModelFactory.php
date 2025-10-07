@@ -1,6 +1,6 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Database\Factories;
+namespace Plume\FilamentReleaseNotes\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 

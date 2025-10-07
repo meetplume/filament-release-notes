@@ -1,9 +1,9 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Tests;
+namespace Plume\FilamentReleaseNotes\Tests;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Nicepants\FilamentReleaseNotes\FilamentReleaseNotesServiceProvider;
+use Plume\FilamentReleaseNotes\FilamentReleaseNotesServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 class TestCase extends Orchestra
@@ -13,7 +13,7 @@ class TestCase extends Orchestra
         parent::setUp();
 
         Factory::guessFactoryNamesUsing(
-            fn (string $modelName) => 'Nicepants\\FilamentReleaseNotes\\Database\\Factories\\' . class_basename($modelName) . 'Factory'
+            fn (string $modelName) => 'Plume\\FilamentReleaseNotes\\Database\\Factories\\' . class_basename($modelName) . 'Factory'
         );
     }
 

@@ -1,5 +1,7 @@
 @php
-    use Filament\Support\Facades\FilamentAsset;use Nicepants\FilamentReleaseNotes\Models\ReleaseNote;use Nicepants\FilamentReleaseNotes\Pages\ViewReleaseNotesPage;
+    use Filament\Support\Facades\FilamentAsset;
+    use Plume\FilamentReleaseNotes\Models\ReleaseNote;
+    use Plume\FilamentReleaseNotes\Pages\ViewReleaseNotesPage;
 @endphp
 
 @php $latestVersion = ReleaseNote::latest()?->version; @endphp
@@ -7,7 +9,7 @@
 
 @if($latestVersion)
     <div
-        x-load-css="[@js(FilamentAsset::getStyleHref('release-notes', package: 'mark-nicepants/filament-release-notes'))]"
+        x-load-css="[@js(FilamentAsset::getStyleHref('release-notes', package: 'meetplume/filament-release-notes'))]"
         class="filament-release-notes">
         <x-filament::button
             size="xs"

@@ -1,9 +1,9 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Models;
+namespace Plume\FilamentReleaseNotes\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Nicepants\FilamentReleaseNotes\FilamentReleaseNotesPlugin;
+use Plume\FilamentReleaseNotes\FilamentReleaseNotesPlugin;
 
 class ReleaseNote extends Model
 {
@@ -19,6 +19,11 @@ class ReleaseNote extends Model
     public static function latest(): ?Model
     {
         return static::model()->query()->latest()->first();
+    }
+
+    public function isLatest(): bool
+    {
+        return $this->is(static::model()->query()->latest()->first());
     }
 
     public function getConnectionName(): ?string

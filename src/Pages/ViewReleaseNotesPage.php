@@ -1,13 +1,13 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Pages;
+namespace Plume\FilamentReleaseNotes\Pages;
 
 use Filament\Pages\Page;
-use Nicepants\FilamentReleaseNotes\Models\ReleaseNote;
+use Plume\FilamentReleaseNotes\Models\ReleaseNote;
 
 class ViewReleaseNotesPage extends Page
 {
-    protected static string $view = 'filament-release-notes::view-release-notes-page';
+    protected string $view = 'filament-release-notes::view-release-notes-page';
 
     protected static ?string $title = 'Release Notes';
 

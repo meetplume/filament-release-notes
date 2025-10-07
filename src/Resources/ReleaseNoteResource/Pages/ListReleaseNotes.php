@@ -1,10 +1,11 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Resources\ReleaseNoteResource\Pages;
+namespace Plume\FilamentReleaseNotes\Resources\ReleaseNoteResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
-use Nicepants\FilamentReleaseNotes\Resources\ReleaseNoteResource;
+use Plume\FilamentReleaseNotes\Pages\ViewReleaseNotesPage;
+use Plume\FilamentReleaseNotes\Resources\ReleaseNoteResource;
 
 class ListReleaseNotes extends ListRecords
 {
@@ -13,6 +14,9 @@ class ListReleaseNotes extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            Actions\Action::make('preview')
+                ->label(__('Preview'))
+                ->url(fn() => ViewReleaseNotesPage::getUrl()),
             Actions\CreateAction::make(),
         ];
     }

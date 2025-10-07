@@ -1,6 +1,6 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes;
+namespace Plume\FilamentReleaseNotes;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
@@ -11,7 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Gate;
-use Nicepants\FilamentReleaseNotes\Widgets\ReleaseNotesWidget;
+use Plume\FilamentReleaseNotes\Widgets\ReleaseNotesWidget;
 
 class FilamentReleaseNotesPlugin implements Plugin
 {
@@ -77,10 +77,12 @@ class FilamentReleaseNotesPlugin implements Plugin
 
     public function boot(Panel $panel): void
     {
-        FilamentView::registerRenderHook(
-            PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-            fn (): View => view('filament-release-notes::version-badge'),
-        );
+        if(config('filament-release-notes.version_badge_in_admin')) {
+            FilamentView::registerRenderHook(
+                PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn (): View => view('filament-release-notes::version-badge'),
+            );
+        }
     }
 
     public function canManage(bool | \Closure $condition = true): static

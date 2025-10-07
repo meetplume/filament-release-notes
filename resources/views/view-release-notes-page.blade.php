@@ -1,10 +1,13 @@
-@php use Carbon\Carbon;use Filament\Support\Facades\FilamentAsset;use Filament\Support\Markdown; @endphp
+@php
+    use Carbon\Carbon;
+    use Filament\Support\Facades\FilamentAsset;
+    use Filament\Support\Markdown;
+@endphp
 
 <x-filament-panels::page>
 
     <div
-        x-load-css="[@js(FilamentAsset::getStyleHref('release-notes', package: 'mark-nicepants/filament-release-notes'))]">
-
+        x-load-css="[@js(FilamentAsset::getStyleHref('release-notes', package: 'meetplume/filament-release-notes'))]">
         @foreach($notes as $version)
             <x-filament::section class="mb-4">
                 <x-slot name="heading">
@@ -22,7 +25,7 @@
                 </x-slot>
 
 
-                <div class="prose dark:prose-invert">
+                <div class="fi-prose dark:fi-prose-invert">
                     {{ Markdown::block($version["notes"]) }}
                 </div>
 

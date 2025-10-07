@@ -1,8 +1,8 @@
 <?php
 
-use Nicepants\FilamentReleaseNotes\Models\ReleaseNote;
-use Nicepants\FilamentReleaseNotes\Policies\ReleaseNotePolicy;
-use Nicepants\FilamentReleaseNotes\Resources\ReleaseNoteResource;
+use Plume\FilamentReleaseNotes\Models\ReleaseNote;
+use Plume\FilamentReleaseNotes\Policies\ReleaseNotePolicy;
+use Plume\FilamentReleaseNotes\Resources\ReleaseNoteResource;
 
 return [
     'models' => [
@@ -15,4 +15,9 @@ return [
         'ReleaseNoteResource' => ReleaseNoteResource::class,
     ],
     'can_manage' => true,
+    'version_badge_in_admin' => false,
+    'version_badge_in_frontend' => false,
+    'slug' => 'changelog',
+    'has_page' => true,
+    'per_page' => 50,
 ];

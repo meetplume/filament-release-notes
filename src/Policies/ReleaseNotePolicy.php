@@ -1,8 +1,8 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Policies;
+namespace Plume\FilamentReleaseNotes\Policies;
 
-use Nicepants\FilamentReleaseNotes\FilamentReleaseNotesPlugin;
+use Plume\FilamentReleaseNotes\FilamentReleaseNotesPlugin;
 
 class ReleaseNotePolicy
 {

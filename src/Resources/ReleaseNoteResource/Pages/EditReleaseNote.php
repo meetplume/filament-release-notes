@@ -1,10 +1,10 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Resources\ReleaseNoteResource\Pages;
+namespace Plume\FilamentReleaseNotes\Resources\ReleaseNoteResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Nicepants\FilamentReleaseNotes\Resources\ReleaseNoteResource;
+use Plume\FilamentReleaseNotes\Resources\ReleaseNoteResource;
 
 class EditReleaseNote extends EditRecord
 {

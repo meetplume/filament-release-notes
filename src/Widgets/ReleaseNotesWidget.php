@@ -1,6 +1,6 @@
 <?php
 
-namespace Nicepants\FilamentReleaseNotes\Widgets;
+namespace Plume\FilamentReleaseNotes\Widgets;
 
 use Filament\Widgets\Widget;
 
@@ -10,8 +10,5 @@ class ReleaseNotesWidget extends Widget
 
     protected static bool $isLazy = false;
 
-    /**
-     * @var view-string
-     */
-    protected static string $view = 'filament-release-notes::release-notes-widget';
+    protected string $view = 'filament-release-notes::release-notes-widget';
 }
