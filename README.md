@@ -5,7 +5,7 @@
 [![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/meetplume/filament-release-notes/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/meetplume/filament-release-notes/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/meetplume/filament-release-notes.svg?style=flat-square)](https://packagist.org/packages/meetplume/filament-release-notes)
 
-A filamentphp plugin for creating and displaying beautiful release note / changelog pages
+A filamentphp plugin for creating and displaying beautiful release note / changelog pages in [Plume](https://github.com/meetplume/plume)
 
 ## Installation
 
